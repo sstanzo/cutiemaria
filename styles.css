@@ -13,7 +13,7 @@ button { border: none; background: none; cursor: pointer; }
 
 /* ── VARIABLES ── */
 :root {
-  --bg:          #F0BDCF;   /* soft dense pink background */
+  --bg:          #EDB3C7;   /* rich dense oil painted pink base */
   --text-main:   #B85F7D;   /* main text */
   --text-head:   #C26483;   /* headings */
   --text-body:   #A95D76;   /* body text */
@@ -41,6 +41,36 @@ html {
   scroll-behavior: smooth;
   min-height: 100%;
   background-color: var(--bg);
+  background-image:
+    /* Layer 1: Vivid impressionist oil paint swathes reaching top (0%) and bottom (100%) */
+    radial-gradient(ellipse 100% 50% at 50% 0%, rgba(255, 205, 222, 0.85) 0%, transparent 62%),
+    radial-gradient(ellipse 100% 50% at 50% 100%, rgba(215, 110, 145, 0.75) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 55% at 90% 18%, rgba(218, 115, 150, 0.65) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 65% at 8% 28%, rgba(255, 218, 232, 0.80) 0%, transparent 62%),
+    radial-gradient(ellipse 90% 60% at 88% 65%, rgba(208, 98, 138, 0.60) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 55% at 10% 78%, rgba(228, 130, 165, 0.70) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 75% at 50% 50%, rgba(250, 185, 208, 0.55) 0%, transparent 75%),
+    /* Layer 2: Directional brush / palette-knife stroke sweeps */
+    linear-gradient(132deg, transparent 10%, rgba(212, 105, 142, 0.35) 38%, transparent 65%),
+    linear-gradient(42deg, transparent 20%, rgba(255, 210, 228, 0.45) 50%, transparent 75%),
+    linear-gradient(-35deg, transparent 30%, rgba(200, 90, 130, 0.25) 55%, transparent 80%),
+    /* Layer 3: Distinct oil paint bristle & impasto texture */
+    repeating-linear-gradient(
+      115deg,
+      transparent 0px,
+      transparent 18px,
+      rgba(195, 85, 125, 0.08) 19px,
+      rgba(255, 225, 238, 0.10) 22px,
+      transparent 26px
+    ),
+    repeating-linear-gradient(
+      -65deg,
+      transparent 0px,
+      transparent 28px,
+      rgba(215, 110, 148, 0.08) 29px,
+      transparent 35px
+    );
+  background-attachment: fixed;
 }
 
 body {
@@ -295,39 +325,84 @@ body {
   max-width: 58%;
 }
 
-/* Right column — illustration on textured paper (no bubbles, no sharp edges) */
+/* Right column — illustration with botanical corner leaves */
 .journal-row__media {
-  width: 40%;
-  max-width: 140px;
+  width: 42%;
+  max-width: 144px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  /* Soft feathered paper wash — completely seamless, fades to transparent with NO sharp edges */
-  background: radial-gradient(ellipse 75% 75% at 50% 50%, rgba(255, 246, 250, 0.50) 0%, rgba(255, 238, 244, 0.22) 55%, transparent 80%);
-  border-radius: 30px;
   transition: transform 0.25s ease;
+}
+
+/* ── PICTURE FRAME WITH BOTANICAL CORNER LEAVES ── */
+.pic-frame {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Soft painterly paper frame backing — NO sharp corners */
+  background: rgba(255, 248, 251, 0.40);
+  border: 1.2px solid rgba(220, 145, 170, 0.45);
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 4px 14px rgba(160, 45, 80, 0.12);
+}
+
+/* Artistic oil-painted style leaves covering each corner */
+.corner-leaf {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 3px rgba(70, 110, 65, 0.35));
+}
+
+.corner-leaf--tl {
+  top: -7px;
+  left: -7px;
+}
+
+.corner-leaf--tr {
+  top: -7px;
+  right: -7px;
+  transform: scaleX(-1);
+}
+
+.corner-leaf--bl {
+  bottom: -7px;
+  left: -7px;
+  transform: scaleY(-1);
+}
+
+.corner-leaf--br {
+  bottom: -7px;
+  right: -7px;
+  transform: scale(-1);
 }
 
 /* Natural sticker rotations & slight vertical overlaps (closer together) */
 .media--heart {
   transform: rotate(-2deg);
-  margin-bottom: -16px;          /* overlaps dogs slightly */
+  margin-bottom: -14px;          /* overlaps dogs slightly */
   z-index: 2;
 }
 
 .media--dogs {
   transform: rotate(2.5deg);
   margin-top: -10px;             /* closer & overlaps heart */
-  margin-bottom: -16px;          /* overlaps cat slightly */
+  margin-bottom: -14px;          /* overlaps cat slightly */
   z-index: 3;
 }
 
 .media--cat {
   transform: rotate(-2deg);
   margin-top: -10px;             /* closer & overlaps dogs */
-  margin-bottom: -18px;          /* overlaps bouquet slightly */
+  margin-bottom: -16px;          /* overlaps bouquet slightly */
   z-index: 4;
 }
 
@@ -340,10 +415,9 @@ body {
 .journal-img {
   width: 100%;
   height: auto;
-  max-height: 155px;
+  max-height: 145px;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 2px 8px rgba(180, 50, 90, 0.16));
   user-select: none;
   -webkit-user-drag: none;
   transition: transform 0.25s ease;

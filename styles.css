@@ -295,91 +295,46 @@ body {
   max-width: 58%;
 }
 
-/* Right column — illustration with oil paint sticker backing */
+/* Right column — illustration on textured paper (no bubbles, no sharp edges) */
 .journal-row__media {
   width: 40%;
-  max-width: 138px;
+  max-width: 140px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
+  /* Soft feathered paper wash — completely seamless, fades to transparent with NO sharp edges */
+  background: radial-gradient(ellipse 75% 75% at 50% 50%, rgba(255, 246, 250, 0.50) 0%, rgba(255, 238, 244, 0.22) 55%, transparent 80%);
+  border-radius: 30px;
   transition: transform 0.25s ease;
 }
 
-/* Oil paint dab / swatch behind each picture (as if it was sticked!) */
-.journal-row__media::before {
-  content: "";
-  position: absolute;
-  inset: -6px -8px;
-  z-index: -1;
-  pointer-events: none;
-  /* Organic rounded paint smear — NO sharp corners */
-  border-radius: 48% 52% 50% 50% / 52% 48% 54% 46%;
-  background:
-    radial-gradient(ellipse at 30% 30%, rgba(255, 240, 246, 0.95) 0%, transparent 60%),
-    linear-gradient(135deg, #FAD0DF 0%, #E9A1BC 48%, #D37597 100%);
-  box-shadow:
-    0 4px 14px rgba(170, 45, 85, 0.20),
-    inset 0 1.5px 3px rgba(255, 255, 255, 0.65),
-    inset 0 -2px 3px rgba(150, 40, 75, 0.22);
-  filter: drop-shadow(0 2px 4px rgba(170, 50, 90, 0.12));
-  opacity: 0.90;
-}
-
-/* Individual organic paint dabs, rotations & slight vertical overlaps */
+/* Natural sticker rotations & slight vertical overlaps (closer together) */
 .media--heart {
-  transform: rotate(-3deg);
+  transform: rotate(-2deg);
   margin-bottom: -16px;          /* overlaps dogs slightly */
   z-index: 2;
 }
-.media--heart::before {
-  border-radius: 54% 46% 48% 52% / 48% 56% 44% 52%;
-  inset: -8px -6px;
-  background:
-    radial-gradient(ellipse at 35% 25%, rgba(255, 242, 248, 0.95) 0%, transparent 58%),
-    linear-gradient(140deg, #FBD5E3 0%, #EAA2BD 52%, #D7799B 100%);
-}
 
 .media--dogs {
-  transform: rotate(3deg);
+  transform: rotate(2.5deg);
   margin-top: -10px;             /* closer & overlaps heart */
   margin-bottom: -16px;          /* overlaps cat slightly */
   z-index: 3;
 }
-.media--dogs::before {
-  border-radius: 46% 54% 60% 40% / 50% 45% 55% 50%;
-  inset: -6px -10px;
-  background:
-    radial-gradient(ellipse at 25% 35%, rgba(255, 240, 246, 0.95) 0%, transparent 55%),
-    linear-gradient(125deg, #F6C4D6 0%, #E493B0 50%, #CF6F90 100%);
-}
 
 .media--cat {
-  transform: rotate(-2.5deg);
+  transform: rotate(-2deg);
   margin-top: -10px;             /* closer & overlaps dogs */
   margin-bottom: -18px;          /* overlaps bouquet slightly */
   z-index: 4;
 }
-.media--cat::before {
-  border-radius: 55% 45% 46% 54% / 46% 56% 44% 54%;
-  inset: -8px -8px;
-  background:
-    radial-gradient(ellipse at 40% 30%, rgba(255, 242, 248, 0.95) 0%, transparent 58%),
-    linear-gradient(145deg, #F8C8DA 0%, #E798B5 50%, #D17495 100%);
-}
 
 .media--bouquet {
-  transform: rotate(2.5deg);
+  transform: rotate(2deg);
   margin-top: -10px;             /* closer & overlaps cat */
   z-index: 5;
-}
-.media--bouquet::before {
-  border-radius: 50% 50% 64% 36% / 44% 58% 42% 56%;
-  inset: -8px -10px;
-  background:
-    radial-gradient(ellipse at 30% 25%, rgba(255, 244, 250, 0.95) 0%, transparent 55%),
-    linear-gradient(130deg, #FACEDD 0%, #E9A0BC 48%, #D47B9C 100%);
 }
 
 .journal-img {

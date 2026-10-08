@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    styles.css  |  Pink Gift Website
    Sections: Reset, Variables, Base, Player, Main, Cards,
              Quote, Footer
@@ -14,18 +14,17 @@ button { border: none; background: none; cursor: pointer; }
 /* ── VARIABLES ── */
 :root {
   /* Pink palette */
-  --bg-start:   #ff6fa8;   /* vivid pink */
-  --bg-end:     #ff9dbf;   /* soft blush */
+  --bg:         #F8DCE5;   /* base pink */
   --pink-deep:  #d63a6e;
   --white:      #ffffff;
   --text-dark:  #3d0b24;
   --text-mid:   #7a2c4e;
 
   /* Glass (iOS 27-style: very refined frosted tint) */
-  --glass-bg:       rgba(255, 255, 255, 0.22);
-  --glass-border:   rgba(255, 255, 255, 0.55);
-  --glass-shadow:   0 8px 40px rgba(150, 0, 60, 0.18), 0 1.5px 0 rgba(255,255,255,0.6) inset;
-  --glass-blur:     blur(40px) saturate(200%);
+  --glass-bg:       rgba(255, 255, 255, 0.35);
+  --glass-border:   rgba(255, 255, 255, 0.65);
+  --glass-shadow:   0 8px 40px rgba(150, 0, 60, 0.12), 0 1.5px 0 rgba(255,255,255,0.7) inset;
+  --glass-blur:     blur(40px) saturate(180%);
 
   /* Typography */
   --font: "Nunito", sans-serif;
@@ -46,16 +45,17 @@ button { border: none; background: none; cursor: pointer; }
 }
 
 /* ── BASE ── */
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+  background: #F8DCE5;   /* fallback so html element is also pink */
+}
 
 body {
   font-family: var(--font);
-  color: var(--white);
+  color: var(--text-dark);
   min-height: 100dvh;
-
-  /* Full-page pink gradient */
-  background: linear-gradient(160deg, var(--bg-start) 0%, var(--bg-end) 100%);
-  background-attachment: fixed;
+  background: #F8DCE5;
 }
 
 /* ── PLAYER WRAP (sticky fixed centered at top) ── */
@@ -69,7 +69,7 @@ body {
   justify-content: center;
   padding: 16px 16px 0;
   /* subtle top gradient so player blends with page */
-  background: linear-gradient(to bottom, rgba(255,100,160,0.45) 0%, transparent 100%);
+  background: linear-gradient(to bottom, #F8DCE5 60%, transparent 100%);
 }
 
 /* ── PLAYER CARD (iOS 27 glass) ── */
@@ -120,15 +120,14 @@ body {
 .player__track {
   font-size: 0.95rem;
   font-weight: 800;
-  color: var(--white);
+  color: #3d0b24;
   line-height: 1.2;
-  text-shadow: 0 1px 4px rgba(100,0,40,0.2);
 }
 
 .player__artist {
   font-size: 0.78rem;
   font-weight: 600;
-  color: rgba(255,255,255,0.75);
+  color: #b05478;
   margin-top: 1px;
 }
 
@@ -154,22 +153,21 @@ body {
 .ctrl-btn svg {
   width: 18px;
   height: 18px;
-  fill: var(--white);
-  filter: drop-shadow(0 1px 2px rgba(100,0,40,0.2));
+  fill: #3d0b24;
 }
 
-.ctrl-btn:hover  { background: rgba(255,255,255,0.2); }
+.ctrl-btn:hover  { background: rgba(180,60,100,0.12); }
 .ctrl-btn:active { transform: scale(0.9); }
 
 .ctrl-btn--play {
   width: 38px;
   height: 38px;
-  background: rgba(255,255,255,0.35);
-  border: 1px solid rgba(255,255,255,0.6);
+  background: rgba(180,60,100,0.18);
+  border: 1px solid rgba(180,60,100,0.3);
 }
 
 .ctrl-btn--play svg { width: 20px; height: 20px; }
-.ctrl-btn--play:hover { background: rgba(255,255,255,0.5); }
+.ctrl-btn--play:hover { background: rgba(180,60,100,0.28); }
 
 /* Progress row */
 .player__progress {
@@ -180,7 +178,7 @@ body {
 .progress-bar {
   width: 100%;
   height: 4px;
-  background: rgba(255,255,255,0.3);
+  background: rgba(180,60,100,0.2);
   border-radius: var(--radius-full);
   overflow: hidden;
 }
@@ -188,10 +186,9 @@ body {
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: var(--white);
+  background: #d63a6e;
   border-radius: var(--radius-full);
   transition: width 0.5s linear;
-  box-shadow: 0 0 6px rgba(255,255,255,0.8);
 }
 
 .player__time {
@@ -199,7 +196,7 @@ body {
   justify-content: space-between;
   font-size: 0.68rem;
   font-weight: 600;
-  color: rgba(255,255,255,0.7);
+  color: #b05478;
   margin-top: 4px;
 }
 
@@ -225,8 +222,7 @@ body {
 .hero__title {
   font-size: clamp(2.2rem, 9vw, 3rem);
   font-weight: 900;
-  color: var(--white);
-  text-shadow: 0 2px 12px rgba(150,0,60,0.25);
+  color: #3d0b24;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
@@ -235,7 +231,7 @@ body {
   margin-top: var(--space-sm);
   font-size: 1rem;
   font-weight: 600;
-  color: rgba(255,255,255,0.8);
+  color: #b05478;
   letter-spacing: 0.01em;
 }
 
@@ -259,15 +255,14 @@ body {
 .card__title {
   font-size: 1.05rem;
   font-weight: 800;
-  color: var(--white);
+  color: #3d0b24;
   margin-bottom: 6px;
-  text-shadow: 0 1px 6px rgba(100,0,40,0.2);
 }
 
 .card__text {
   font-size: 0.9rem;
   font-weight: 600;
-  color: rgba(255,255,255,0.82);
+  color: #b05478;
   line-height: 1.6;
 }
 
@@ -291,9 +286,8 @@ body {
 .quote__text {
   font-size: clamp(1.1rem, 5vw, 1.4rem);
   font-weight: 800;
-  color: var(--white);
+  color: #3d0b24;
   font-style: italic;
-  text-shadow: 0 1px 8px rgba(100,0,40,0.2);
   line-height: 1.4;
 }
 
@@ -303,7 +297,7 @@ body {
   padding: var(--space-md);
   font-size: 0.82rem;
   font-weight: 600;
-  color: rgba(255,255,255,0.65);
+  color: #b05478;
 }
 
 /* ── UTILITY ── */

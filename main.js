@@ -4,20 +4,6 @@
 
 const AUDIO_SRC = "audio/there-is-a-light-that-never-goes-out-piano-cover.mp3";
 
-const loadingScreen = document.getElementById("loadingScreen");
-if (loadingScreen) {
-  const pageLoaded = document.readyState === "complete"
-    ? Promise.resolve()
-    : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
-  const loadingFallback = new Promise((resolve) => window.setTimeout(resolve, 5000));
-  const minimumDisplayTime = new Promise((resolve) => window.setTimeout(resolve, 700));
-
-  Promise.all([Promise.race([pageLoaded, loadingFallback]), minimumDisplayTime]).then(() => {
-    loadingScreen.classList.add("is-ready");
-    loadingScreen.setAttribute("aria-hidden", "true");
-  });
-}
-
 let isPlaying = false;
 const audio = new Audio(AUDIO_SRC);
 audio.preload = "metadata";

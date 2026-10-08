@@ -14,17 +14,17 @@ button { border: none; background: none; cursor: pointer; }
 /* ── VARIABLES ── */
 :root {
   /* Pink palette */
-  --bg:         #F8DCE5;   /* base pink */
-  --pink-deep:  #d63a6e;
+  --bg:         #F2739D;   /* bright vivid pink */
+  --pink-deep:  #c0285a;
   --white:      #ffffff;
   --text-dark:  #3d0b24;
   --text-mid:   #7a2c4e;
 
-  /* Glass (iOS 27-style: very refined frosted tint) */
-  --glass-bg:       rgba(255, 255, 255, 0.35);
-  --glass-border:   rgba(255, 255, 255, 0.65);
-  --glass-shadow:   0 8px 40px rgba(150, 0, 60, 0.12), 0 1.5px 0 rgba(255,255,255,0.7) inset;
-  --glass-blur:     blur(40px) saturate(180%);
+  /* Glass — very transparent frosted */
+  --glass-bg:       rgba(255, 255, 255, 0.10);
+  --glass-border:   rgba(255, 255, 255, 0.30);
+  --glass-shadow:   0 8px 40px rgba(120, 0, 50, 0.15), 0 1.5px 0 rgba(255,255,255,0.35) inset;
+  --glass-blur:     blur(24px) saturate(160%);
 
   /* Typography */
   --font: "Nunito", sans-serif;
@@ -48,14 +48,14 @@ button { border: none; background: none; cursor: pointer; }
 html {
   scroll-behavior: smooth;
   min-height: 100%;
-  background: #F8DCE5;   /* fallback so html element is also pink */
+  background: #F2739D;   /* fallback so html element is also pink */
 }
 
 body {
   font-family: var(--font);
   color: var(--text-dark);
   min-height: 100dvh;
-  background: #F8DCE5;
+  background: #F2739D;
 }
 
 /* ── PLAYER WRAP (sticky fixed centered at top) ── */
@@ -69,7 +69,7 @@ body {
   justify-content: center;
   padding: 16px 16px 0;
   /* subtle top gradient so player blends with page */
-  background: linear-gradient(to bottom, #F8DCE5 60%, transparent 100%);
+  background: linear-gradient(to bottom, #F2739D 60%, transparent 100%);
 }
 
 /* ── PLAYER CARD (iOS 27 glass) ── */

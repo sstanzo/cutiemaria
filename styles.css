@@ -383,14 +383,7 @@ body {
 }
 
 .letter__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 180px;
-  align-items: center;
-  gap: clamp(18px, 4vw, 38px);
-}
-
-.letter__row--reverse {
-  grid-template-columns: 180px minmax(0, 1fr);
+  display: flow-root;
 }
 
 .letter__row p,
@@ -401,16 +394,23 @@ body {
 }
 
 .letter__row p {
-  max-width: 48ch;
+  max-width: none;
 }
 
 .letter__image {
   display: block;
-  width: 100%;
+  float: right;
+  width: 180px;
   height: clamp(130px, 18vw, 176px);
+  margin: 2em 0 10px 24px;
   object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.letter__row--reverse .letter__image {
+  float: left;
+  margin: 2em 24px 10px 0;
 }
 
 .letter__middle {
@@ -476,17 +476,13 @@ body {
     line-height: 1.58;
     gap: 18px;
   }
-  .letter__row {
-    grid-template-columns: minmax(0, 1fr) clamp(78px, 24vw, 112px);
-    gap: clamp(8px, 2.5vw, 14px);
-  }
-  .letter__row--reverse {
-    grid-template-columns: clamp(78px, 24vw, 112px) minmax(0, 1fr);
-  }
-  .letter__row p,
-  .letter__row--reverse p { max-width: none; }
   .letter__image {
+    width: clamp(78px, 24vw, 112px);
     height: clamp(94px, 30vw, 132px);
+    margin: 1.7em 0 8px 10px;
+  }
+  .letter__row--reverse .letter__image {
+    margin: 1.7em 10px 8px 0;
   }
   .letter__middle,
   .letter__closing { max-width: 38ch; }

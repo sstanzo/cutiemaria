@@ -40,14 +40,56 @@ button { border: none; background: none; cursor: pointer; }
 html {
   scroll-behavior: smooth;
   min-height: 100%;
-  background: var(--bg);
+  background-color: var(--bg);
 }
 
 body {
   font-family: var(--font);
   color: var(--text-main);
   min-height: 100dvh;
-  background: var(--bg);
+  background-color: var(--bg);
+  /* Oil-painted layered canvas background */
+  background-image:
+    /* Layer 1: Impressionist oil paint swathes & blush strokes */
+    radial-gradient(ellipse 70% 45% at 88% 14%, rgba(226, 138, 168, 0.42) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 55% at 10% 28%, rgba(255, 214, 228, 0.55) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 50% at 85% 62%, rgba(218, 130, 162, 0.38) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 45% at 12% 82%, rgba(234, 154, 182, 0.48) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 65% at 52% 48%, rgba(246, 196, 214, 0.35) 0%, transparent 75%),
+    /* Layer 2: Directional brush / palette-knife stroke sweeps */
+    linear-gradient(132deg, transparent 20%, rgba(222, 132, 164, 0.22) 42%, transparent 64%),
+    linear-gradient(42deg, transparent 30%, rgba(255, 218, 232, 0.30) 52%, transparent 72%),
+    /* Layer 3: Subtle oil bristle texture */
+    repeating-linear-gradient(
+      115deg,
+      transparent 0px,
+      transparent 22px,
+      rgba(215, 120, 155, 0.04) 23px,
+      rgba(255, 222, 234, 0.05) 25px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      -65deg,
+      transparent 0px,
+      transparent 32px,
+      rgba(226, 138, 170, 0.04) 33px,
+      transparent 38px
+    );
+  background-attachment: fixed;
+  position: relative;
+}
+
+/* Oil painting canvas grain texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.28;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='canvasGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23canvasGrain)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
 /* ============================================================
@@ -58,20 +100,22 @@ body {
   display: flex;
   justify-content: center;
   padding: 20px 16px 0;
+  position: relative;
+  z-index: 2;
 }
 
-/* Player card — rectangle, scaled down */
+/* Player card — rectangle, widened */
 .player {
   width: 100%;
-  max-width: 260px;
+  max-width: 320px;              /* widened */
   background: transparent;
   border: 1.5px solid var(--pink-border);
   border-radius: 6px;            /* rectangle — barely rounded corners */
-  padding: 8px 11px 7px;
+  padding: 8px 12px 7px;
   display: grid;
-  grid-template-columns: 32px 1fr auto;
+  grid-template-columns: 34px 1fr auto;
   grid-template-rows: auto auto;
-  gap: 4px 9px;
+  gap: 4px 11px;
   align-items: center;
   position: relative;            /* for heart absolute positioning */
 }
@@ -90,8 +134,8 @@ body {
 /* Album art */
 .player__art {
   grid-row: 1 / 3;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 4px;
   border: 1.5px solid var(--pink-border);
   overflow: hidden;
@@ -198,6 +242,8 @@ body {
   max-width: 390px;
   margin-inline: auto;
   padding-inline: 20px;
+  position: relative;
+  z-index: 2;
 }
 
 /* ── SECTIONS ── */
@@ -291,6 +337,8 @@ body {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-subtle);
+  position: relative;
+  z-index: 2;
 }
 
 /* ── UTILITY ── */
@@ -299,6 +347,6 @@ body {
 /* ── WIDER SCREENS: center the iPhone column ── */
 @media (min-width: 500px) {
   .player-wrap { padding-inline: 0; }
-  .player      { max-width: 260px; }
+  .player      { max-width: 320px; }
   .main        { max-width: 390px; }
 }

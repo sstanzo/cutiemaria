@@ -10,6 +10,81 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      #loadingScreen {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+        color: #C26483;
+        text-align: center;
+        background-color: #EDB3C7;
+        background-image:
+          radial-gradient(ellipse 100% 70% at 50% 0%, rgba(255, 205, 222, 0.85) 0%, transparent 65%),
+          radial-gradient(ellipse 100% 70% at 50% 100%, rgba(215, 110, 145, 0.72) 0%, transparent 68%),
+          linear-gradient(132deg, transparent 15%, rgba(212, 105, 142, 0.22) 48%, transparent 78%);
+        transition: opacity 350ms ease, visibility 350ms ease;
+      }
+
+      #loadingScreen .loading-screen__message {
+        max-width: 20ch;
+        margin: 0;
+        color: #C26483;
+        font-family: "Caveat", cursive;
+        font-size: clamp(2.2rem, 8vw, 3rem);
+        font-weight: 600;
+        line-height: 1.05;
+      }
+
+      #loadingScreen .loading-screen__bar {
+        width: min(64vw, 240px);
+        height: 8px;
+        overflow: hidden;
+        border: 1.5px solid #D28AA1;
+        border-radius: 9999px;
+        background: rgba(255, 245, 248, 0.55);
+      }
+
+      #loadingScreen .loading-screen__bar span {
+        display: block;
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: #C26483;
+        animation: loader-progress 2s ease-out forwards;
+      }
+
+      #loadingScreen.is-ready {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      #loadingScreen.is-ready .loading-screen__bar span {
+        width: 100%;
+        animation: none;
+        transition: width 300ms ease;
+      }
+
+      @keyframes loader-progress {
+        to { width: 88%; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #loadingScreen,
+        #loadingScreen .loading-screen__bar span {
+          transition-duration: 1ms;
+          animation-duration: 1ms;
+        }
+      }
+    </style>
   </head>
   <body>
 

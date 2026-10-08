@@ -294,164 +294,96 @@ body {
    ============================================================ */
 
 .main {
-  padding-top: var(--space-md);
+  padding-top: var(--space-lg);
   padding-bottom: var(--space-xl);
-  max-width: 390px;
+  max-width: 800px;
   margin-inline: auto;
-  padding-inline: 16px;
+  padding-inline: clamp(16px, 4vw, 32px);
   position: relative;
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;                  /* closer together */
+  gap: clamp(2rem, 5vw, 3rem);
 }
 
-/* ── JOURNAL ROW (Text on Left, Picture on Right) ── */
-.journal-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  position: relative;
-}
-
-.hero-row {
-  padding-top: 4px;
-}
-
-/* Left column — journal text */
-.journal-row__text {
-  flex: 1;
-  min-width: 0;
-  max-width: 58%;
-}
-
-/* Right column — illustration with botanical corner leaves */
-.journal-row__media {
-  width: 42%;
-  max-width: 144px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  transition: transform 0.25s ease;
-}
-
-/* ── PICTURE MEDIA ── */
-.pic-frame {
-  position: relative;
+.letter {
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  max-width: 720px;
+  margin-inline: auto;
+  padding: clamp(22px, 5vw, 48px);
+  background: rgba(255, 242, 247, 0.42);
+  border: 1px solid rgba(210, 138, 161, 0.42);
+  border-radius: 22px;
+  box-shadow: 0 8px 28px rgba(160, 45, 80, 0.09);
 }
 
-/* Natural sticker rotations & slight vertical overlaps (closer together) */
-.media--heart {
-  transform: rotate(-2deg);
-  margin-bottom: -14px;          /* overlaps dogs slightly */
-  z-index: 2;
+.letter__header {
+  margin-bottom: clamp(22px, 4vw, 34px);
+  text-align: center;
 }
 
-.media--dogs {
-  transform: rotate(2.5deg);
-  margin-top: -10px;             /* closer & overlaps heart */
-  margin-bottom: -14px;          /* overlaps cat slightly */
-  z-index: 3;
+.letter__eyebrow {
+  margin-bottom: 8px;
+  color: var(--text-subtle);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-.media--cat {
-  transform: rotate(-2deg);
-  margin-top: -10px;             /* closer & overlaps dogs */
-  margin-bottom: -16px;          /* overlaps bouquet slightly */
-  z-index: 4;
-}
-
-.media--bouquet {
-  transform: rotate(2deg);
-  margin-top: -10px;             /* closer & overlaps cat */
-  z-index: 5;
-}
-
-.journal-img {
-  width: 100%;
-  height: auto;
-  max-height: 145px;
-  object-fit: contain;
-  display: block;
-  user-select: none;
-  -webkit-user-drag: none;
-  transition: transform 0.25s ease;
-}
-
-.journal-img:hover {
-  transform: scale(1.04);
-}
-
-/* ── HERO TYPOGRAPHY ── */
-.hero__title {
-  font-size: clamp(1.15rem, 5vw, 1.5rem);
-  font-weight: 900;
+.letter__title {
   color: var(--text-head);
-  letter-spacing: -0.01em;
+  font-family: "Lora", Georgia, serif;
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
+  font-weight: 500;
   line-height: 1.2;
 }
 
-.hero__sub {
-  margin-top: 5px;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--text-body);
-  line-height: 1.45;
+.letter__body {
+  max-width: 64ch;
+  margin-inline: auto;
+  color: #87485F;
+  font-family: "Lora", Georgia, serif;
+  font-size: clamp(0.98rem, 2.2vw, 1.08rem);
+  line-height: 1.82;
+  overflow-wrap: anywhere;
 }
 
-/* ── CARDS (Journal entries) ── */
-.card {
-  background: transparent;
-  border: none;
-  padding: 0;
+.letter__body p + p {
+  margin-top: 1.15em;
 }
 
-.card__title {
-  font-size: 0.65rem;
-  font-weight: 800;
+.letter__accent {
   color: var(--text-head);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 3px;
-  padding-left: 9px;
-  border-left: 2.5px solid var(--pink-border);
-  border-radius: 2px;           /* soft rounded edge, not sharp */
-}
-
-.card__text {
-  font-size: 0.73rem;
-  font-weight: 600;
-  color: var(--text-body);
-  line-height: 1.6;
-  padding-left: 10px;
-}
-
-/* ── QUOTE (Placed under Card 3 in Entry 4) ── */
-.quote {
-  background: transparent;
-  border: none;
-  padding: 0;
-  margin-top: 10px;
-}
-
-.quote__text {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--text-main);
   font-style: italic;
-  line-height: 1.5;
-  padding-left: 9px;
-  border-left: 2.5px solid var(--pink-border);
-  border-radius: 2px;           /* soft rounded edge, not sharp */
+  font-weight: 600;
+  text-align: center;
 }
 
+.letter__closing {
+  margin-top: 1.8em !important;
+  color: var(--text-head);
+  font-weight: 600;
+}
+
+.memory-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(10px, 2.5vw, 24px);
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.memory-gallery img {
+  display: block;
+  width: 100%;
+  height: clamp(100px, 16vw, 150px);
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
 /* ── FOOTER ── */
 .footer {
   text-align: center;
@@ -470,5 +402,10 @@ body {
 @media (min-width: 500px) {
   .player-wrap { padding-inline: 0; }
   .player      { max-width: 320px; }
-  .main        { max-width: 390px; }
+  .main        { max-width: 800px; }
+}
+
+@media (max-width: 620px) {
+  .memory-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .memory-gallery img { height: clamp(120px, 38vw, 170px); }
 }

@@ -56,11 +56,17 @@ const server = http.createServer((request, response) => {
       return;
     }
 
-    response.writeHead(200, {
+    const extension = path.extname(filePath).toLowerCase();
+    const headers = {
       "Content-Length": stats.size,
-      "Content-Type": contentTypes[path.extname(filePath).toLowerCase()] || "application/octet-stream",
+      "Content-Type": contentTypes[extension] || "application/octet-stream",
       "X-Content-Type-Options": "nosniff",
-    });
+    };
+    if ([".html", ".css", ".js"].includes(extension)) {
+      headers["Cache-Control"] = "no-store";
+    }
+
+    response.writeHead(200, headers);
 
     if (request.method === "HEAD") {
       response.end();

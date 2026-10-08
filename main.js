@@ -9,9 +9,10 @@ if (loadingScreen) {
   const pageLoaded = document.readyState === "complete"
     ? Promise.resolve()
     : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+  const loadingFallback = new Promise((resolve) => window.setTimeout(resolve, 5000));
   const minimumDisplayTime = new Promise((resolve) => window.setTimeout(resolve, 700));
 
-  Promise.all([pageLoaded, minimumDisplayTime]).then(() => {
+  Promise.all([Promise.race([pageLoaded, loadingFallback]), minimumDisplayTime]).then(() => {
     loadingScreen.classList.add("is-ready");
     loadingScreen.setAttribute("aria-hidden", "true");
   });

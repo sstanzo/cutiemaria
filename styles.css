@@ -427,26 +427,25 @@ body {
 }
 
 @media (max-width: 620px) {
-  .letter__row,
+  .main { padding-inline: 16px; }
+  .letter { padding: clamp(14px, 4.5vw, 24px); }
+  .letter__body {
+    font-size: clamp(0.78rem, 3.5vw, 0.9rem);
+    line-height: 1.58;
+    gap: 18px;
+  }
+  .letter__row {
+    grid-template-columns: minmax(0, 1fr) clamp(78px, 24vw, 112px);
+    gap: clamp(8px, 2.5vw, 14px);
+  }
   .letter__row--reverse {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+    grid-template-columns: clamp(78px, 24vw, 112px) minmax(0, 1fr);
   }
-
   .letter__row p,
-  .letter__row--reverse p {
-    grid-column: 1;
-    grid-row: 1;
-    max-width: none;
-    text-align: left;
+  .letter__row--reverse p { max-width: none; }
+  .letter__image {
+    height: clamp(94px, 30vw, 132px);
   }
-
-  .letter__row .letter__image,
-  .letter__row--reverse .letter__image {
-    grid-column: 1;
-    grid-row: 2;
-    width: min(180px, 65%);
-    height: 132px;
-    justify-self: center;
-  }
+  .letter__middle,
+  .letter__closing { max-width: 38ch; }
 }

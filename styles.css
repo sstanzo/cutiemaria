@@ -165,31 +165,31 @@ body {
   max-width: 320px;
   background: rgba(255, 245, 248, 0.25);
   border: 1.5px solid var(--pink-border);
-  border-radius: 20px;           /* soft rounded corners, no sharp edges */
+  border-radius: 12px;
   box-shadow: 0 4px 18px rgba(180, 50, 95, 0.12);
   padding: 8px 13px 7px;
   display: grid;
-  grid-template-columns: 34px 1fr auto;
-  grid-template-rows: auto auto;
+  grid-template-columns: 34px minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
   gap: 4px 11px;
   align-items: center;
-  position: relative;            /* for heart absolute positioning */
+  position: relative;
 }
 
-/* Pink filled heart — top-right of player */
+/* Pink filled heart — inside the player's top-right corner */
 .player__heart {
   position: absolute;
-  top: -8px;
-  right: -8px;
-  width: 18px;
-  height: 18px;
+  top: 8px;
+  right: 9px;
+  width: 16px;
+  height: 16px;
   fill: #C26483;
   filter: drop-shadow(0 1px 2px rgba(180,60,100,0.25));
 }
 
 /* Album art — soft rounded corners */
 .player__art {
-  grid-row: 1 / 3;
+  grid-row: 1 / 4;
   width: 34px;
   height: 34px;
   border-radius: 10px;           /* soft rounded, not sharp */
@@ -204,7 +204,7 @@ body {
 }
 
 /* Track info */
-.player__info  { grid-column: 2; grid-row: 1; }
+.player__info  { grid-column: 2; grid-row: 1; padding-right: 24px; }
 
 .player__track {
   font-size: 0.78rem;
@@ -222,10 +222,11 @@ body {
 
 /* Controls */
 .player__controls {
-  grid-column: 3;
-  grid-row: 1;
+  grid-column: 2;
+  grid-row: 2;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 2px;
 }
 
@@ -259,8 +260,8 @@ body {
 
 /* Progress */
 .player__progress {
-  grid-column: 2 / 4;
-  grid-row: 2;
+  grid-column: 2;
+  grid-row: 3;
 }
 
 .progress-bar {
@@ -337,53 +338,13 @@ body {
   transition: transform 0.25s ease;
 }
 
-/* ── PICTURE FRAME WITH BOTANICAL CORNER LEAVES ── */
+/* ── PICTURE MEDIA ── */
 .pic-frame {
   position: relative;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  /* Soft painterly paper frame backing — NO sharp corners */
-  background: rgba(255, 248, 251, 0.40);
-  border: 1.2px solid rgba(220, 145, 170, 0.45);
-  border-radius: 14px;
-  padding: 6px;
-  box-shadow: 0 4px 14px rgba(160, 45, 80, 0.12);
-}
-
-/* Fine eucalyptus sprigs keep the frames soft and botanical without
-   competing with the illustrations. */
-.corner-leaf {
-  position: absolute;
-  width: 32px;
-  height: 32px;
-  z-index: 3;
-  pointer-events: none;
-  filter: drop-shadow(0 1px 2px rgba(91, 105, 74, 0.2));
-}
-
-.corner-leaf--tl {
-  top: -9px;
-  left: -9px;
-}
-
-.corner-leaf--tr {
-  top: -9px;
-  right: -9px;
-  transform: scaleX(-1);
-}
-
-.corner-leaf--bl {
-  bottom: -9px;
-  left: -9px;
-  transform: scaleY(-1);
-}
-
-.corner-leaf--br {
-  bottom: -9px;
-  right: -9px;
-  transform: scale(-1);
 }
 
 /* Natural sticker rotations & slight vertical overlaps (closer together) */

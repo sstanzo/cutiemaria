@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    styles.css  |  Pink Gift Website
    Sections: Reset, Variables, Base, Player, Main,
              Hero, Cards, Quote, Footer
@@ -13,10 +13,12 @@ button { border: none; background: none; cursor: pointer; }
 
 /* ── VARIABLES ── */
 :root {
-  --bg:          #F0BDCF;   /* soft but dense pink */
-  --pink-dark:   #B5476E;   /* headings / icons */
-  --pink-mid:    #C96088;   /* subtext */
-  --pink-border: #D98AAA;   /* outline color */
+  --bg:          #F0BDCF;   /* soft dense pink background */
+  --text-main:   #B85F7D;   /* main text */
+  --text-head:   #C26483;   /* headings */
+  --text-body:   #A95D76;   /* body text */
+  --text-subtle: #D28AA1;   /* very subtle / timestamps */
+  --pink-border: #D28AA1;   /* outline color (matches subtle) */
   --white:       #ffffff;
 
   --font:        "Nunito", sans-serif;
@@ -43,25 +45,19 @@ html {
 
 body {
   font-family: var(--font);
-  color: var(--pink-dark);
+  color: var(--text-main);
   min-height: 100dvh;
   background: var(--bg);
 }
 
 /* ============================================================
-   MUSIC PLAYER  — fixed, centered at top
+   MUSIC PLAYER  — static, centered at top, scrolls with page
    ============================================================ */
 
 .player-wrap {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 200;
   display: flex;
   justify-content: center;
-  padding: 14px 16px 0;
-  background: var(--bg);   /* same as page — blends, no gradient */
+  padding: 20px 16px 0;
 }
 
 /* Player card — outline only, no fill, no blur */
@@ -101,14 +97,14 @@ body {
 .player__track {
   font-size: 0.92rem;
   font-weight: 800;
-  color: var(--pink-dark);
+  color: var(--text-head);
   line-height: 1.2;
 }
 
 .player__artist {
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--pink-mid);
+  color: var(--text-body);
   margin-top: 1px;
 }
 
@@ -137,7 +133,7 @@ body {
 .ctrl-btn svg {
   width: 17px;
   height: 17px;
-  fill: var(--pink-dark);
+  fill: var(--text-main);
 }
 
 .ctrl-btn--play {
@@ -158,7 +154,7 @@ body {
 .progress-bar {
   width: 100%;
   height: 3px;
-  background: rgba(180, 70, 110, 0.18);
+  background: rgba(180, 70, 110, 0.15);
   border-radius: var(--radius-full);
   overflow: hidden;
 }
@@ -166,7 +162,7 @@ body {
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: var(--pink-dark);
+  background: var(--text-main);
   border-radius: var(--radius-full);
   transition: width 0.5s linear;
 }
@@ -176,7 +172,7 @@ body {
   justify-content: space-between;
   font-size: 0.65rem;
   font-weight: 600;
-  color: var(--pink-mid);
+  color: var(--text-subtle);
   margin-top: 4px;
 }
 
@@ -185,7 +181,7 @@ body {
    ============================================================ */
 
 .main {
-  padding-top: calc(var(--player-height) + 16px);
+  padding-top: var(--space-md);
   padding-bottom: var(--space-xl);
   max-width: 390px;
   margin-inline: auto;
@@ -204,7 +200,7 @@ body {
 .hero__title {
   font-size: clamp(2rem, 9vw, 2.8rem);
   font-weight: 900;
-  color: var(--pink-dark);
+  color: var(--text-head);
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
@@ -213,7 +209,7 @@ body {
   margin-top: var(--space-sm);
   font-size: 0.97rem;
   font-weight: 600;
-  color: var(--pink-mid);
+  color: var(--text-body);
 }
 
 /* ── CARDS — outline rectangles, no fill ── */
@@ -233,14 +229,14 @@ body {
 .card__title {
   font-size: 1rem;
   font-weight: 800;
-  color: var(--pink-dark);
+  color: var(--text-head);
   margin-bottom: 5px;
 }
 
 .card__text {
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--pink-mid);
+  color: var(--text-body);
   line-height: 1.6;
 }
 
@@ -260,7 +256,7 @@ body {
 .quote__text {
   font-size: clamp(1rem, 5vw, 1.3rem);
   font-weight: 800;
-  color: var(--pink-dark);
+  color: var(--text-main);
   font-style: italic;
   line-height: 1.5;
 }
@@ -271,7 +267,7 @@ body {
   padding: var(--space-md);
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--pink-mid);
+  color: var(--text-subtle);
 }
 
 /* ── UTILITY ── */

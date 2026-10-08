@@ -3,13 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F0BDCF" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>For You</title>
     <link rel="stylesheet" href="styles.css" />
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   </head>
   <body>
 
-    <!-- ── FIXED MUSIC PLAYER (iOS glass) ── -->
+    <!-- ── FULL-BLEED OIL PAINTED CANVAS BACKGROUND ── -->
+    <div class="oil-canvas-bg" aria-hidden="true"></div>
+
+    <!-- ── MUSIC PLAYER (centered at top, scrolls with page) ── -->
     <div class="player-wrap">
       <div class="player">
 
@@ -55,41 +60,83 @@
     <!-- ── PAGE CONTENT ── -->
     <main class="main">
 
-      <!-- HERO -->
-      <section class="section hero">
-        <h1 class="hero__title">This is for you</h1>
-        <p class="hero__sub">Made with love, meant for no one else</p>
+      <!-- ENTRY 1: HERO + HAND HEART -->
+      <section class="journal-row hero-row">
+        <div class="journal-row__text">
+          <h1 class="hero__title">This is for you</h1>
+          <p class="hero__sub">Made with love, meant for no one else</p>
+        </div>
+        <div class="journal-row__media">
+          <img
+            src="images/hand-heart.png"
+            alt="Hand heart illustration"
+            class="journal-img"
+            loading="eager"
+          />
+        </div>
       </section>
 
-      <!-- MESSAGE CARDS -->
-      <section class="section">
-        <div class="cards">
+      <!-- ENTRY 2: CARD 1 + DOGS -->
+      <section class="journal-row">
+        <div class="journal-row__text">
           <div class="card">
             <h3 class="card__title">You came to mind</h3>
             <p class="card__text">
               Out of everything I could have done today, I chose to make something just for you. That says enough.
             </p>
           </div>
+        </div>
+        <div class="journal-row__media">
+          <img
+            src="images/dogs.png"
+            alt="Two cute golden retriever dogs"
+            class="journal-img"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <!-- ENTRY 3: CARD 2 + CAT -->
+      <section class="journal-row">
+        <div class="journal-row__text">
           <div class="card">
             <h3 class="card__title">You deserve this</h3>
             <p class="card__text">
               You light up rooms without even trying. This little page is a tiny way of saying — I see you.
             </p>
           </div>
+        </div>
+        <div class="journal-row__media">
+          <img
+            src="images/cat.png"
+            alt="Cute sleeping kitten"
+            class="journal-img"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <!-- ENTRY 4: CARD 3 + QUOTE + BOUQUET -->
+      <section class="journal-row">
+        <div class="journal-row__text">
           <div class="card">
             <h3 class="card__title">Keep being you</h3>
             <p class="card__text">
               Soft, strong, and completely wonderful. Do not change a single thing about yourself.
             </p>
           </div>
+          <blockquote class="quote">
+            <p class="quote__text">You are somebody's favorite thought</p>
+          </blockquote>
         </div>
-      </section>
-
-      <!-- QUOTE -->
-      <section class="section quote-section">
-        <blockquote class="quote">
-          <p class="quote__text">You are somebody's favorite thought</p>
-        </blockquote>
+        <div class="journal-row__media">
+          <img
+            src="images/bouquet.png"
+            alt="Bouquet of pink flowers"
+            class="journal-img"
+            loading="lazy"
+          />
+        </div>
       </section>
 
     </main>

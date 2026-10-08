@@ -46,47 +46,71 @@ html {
 body {
   font-family: var(--font);
   color: var(--text-main);
+  min-height: 100%;
   min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ── FULL-BLEED OIL PAINTED CANVAS BACKGROUND ── */
+/* Covers 100% of the screen from top to bottom at all times */
+.oil-canvas-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: -1;
+  pointer-events: none;
   background-color: var(--bg);
-  /* Oil-painted layered canvas background */
   background-image:
-    /* Layer 1: Impressionist oil paint swathes & blush strokes */
-    radial-gradient(ellipse 70% 45% at 88% 14%, rgba(226, 138, 168, 0.42) 0%, transparent 65%),
-    radial-gradient(ellipse 65% 55% at 10% 28%, rgba(255, 214, 228, 0.55) 0%, transparent 60%),
-    radial-gradient(ellipse 80% 50% at 85% 62%, rgba(218, 130, 162, 0.38) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 45% at 12% 82%, rgba(234, 154, 182, 0.48) 0%, transparent 65%),
-    radial-gradient(ellipse 55% 65% at 52% 48%, rgba(246, 196, 214, 0.35) 0%, transparent 75%),
+    /* Layer 1: Impressionist oil paint swathes reaching top (0%) and bottom (100%) */
+    radial-gradient(ellipse 95% 45% at 50% 0%, rgba(255, 214, 228, 0.65) 0%, transparent 65%),
+    radial-gradient(ellipse 95% 45% at 50% 100%, rgba(226, 138, 168, 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 75% 50% at 88% 16%, rgba(226, 138, 168, 0.45) 0%, transparent 68%),
+    radial-gradient(ellipse 70% 60% at 10% 28%, rgba(255, 214, 228, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 85% 55% at 85% 62%, rgba(218, 130, 162, 0.42) 0%, transparent 72%),
+    radial-gradient(ellipse 65% 50% at 12% 80%, rgba(234, 154, 182, 0.52) 0%, transparent 68%),
+    radial-gradient(ellipse 60% 70% at 50% 50%, rgba(246, 196, 214, 0.40) 0%, transparent 75%),
     /* Layer 2: Directional brush / palette-knife stroke sweeps */
-    linear-gradient(132deg, transparent 20%, rgba(222, 132, 164, 0.22) 42%, transparent 64%),
-    linear-gradient(42deg, transparent 30%, rgba(255, 218, 232, 0.30) 52%, transparent 72%),
-    /* Layer 3: Subtle oil bristle texture */
+    linear-gradient(132deg, transparent 15%, rgba(222, 132, 164, 0.24) 40%, transparent 65%),
+    linear-gradient(42deg, transparent 25%, rgba(255, 218, 232, 0.32) 50%, transparent 75%),
+    /* Layer 3: Subtle oil bristle texture across full height */
     repeating-linear-gradient(
       115deg,
       transparent 0px,
       transparent 22px,
-      rgba(215, 120, 155, 0.04) 23px,
-      rgba(255, 222, 234, 0.05) 25px,
+      rgba(215, 120, 155, 0.045) 23px,
+      rgba(255, 222, 234, 0.055) 25px,
       transparent 28px
     ),
     repeating-linear-gradient(
       -65deg,
       transparent 0px,
       transparent 32px,
-      rgba(226, 138, 170, 0.04) 33px,
+      rgba(226, 138, 170, 0.045) 33px,
       transparent 38px
     );
-  background-attachment: fixed;
-  position: relative;
 }
 
-/* Oil painting canvas grain texture overlay */
-body::before {
+/* Canvas linen grain overlay on the oil paint */
+.oil-canvas-bg::after {
   content: "";
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  z-index: 0;
-  opacity: 0.28;
+  opacity: 0.32;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='canvasGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23canvasGrain)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
@@ -241,53 +265,83 @@ body::before {
   padding-bottom: var(--space-xl);
   max-width: 390px;
   margin-inline: auto;
-  padding-inline: 20px;
+  padding-inline: 16px;
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
-/* ── SECTIONS ── */
-.section { margin-bottom: var(--space-lg); }
-
-/* ── HERO ── */
-.hero {
-  text-align: left;
-  padding: var(--space-lg) 0 var(--space-md);
+/* ── JOURNAL ROW (Text on Left, Picture on Right) ── */
+.journal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
 }
 
+.hero-row {
+  padding-top: 6px;
+}
+
+/* Left column — journal text (cannot exceed 58% width) */
+.journal-row__text {
+  flex: 1;
+  min-width: 0;
+  max-width: 58%;
+}
+
+/* Right column — illustration (cannot collide with text) */
+.journal-row__media {
+  width: 38%;
+  max-width: 130px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.journal-img {
+  width: 100%;
+  height: auto;
+  max-height: 155px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 3px 10px rgba(180, 60, 100, 0.14));
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 0.25s ease;
+}
+
+.journal-img:hover {
+  transform: scale(1.04);
+}
+
+/* ── HERO TYPOGRAPHY ── */
 .hero__title {
-  font-size: clamp(1.1rem, 5vw, 1.5rem);  /* scaled down */
+  font-size: clamp(1.15rem, 5vw, 1.5rem);
   font-weight: 900;
   color: var(--text-head);
   letter-spacing: -0.01em;
   line-height: 1.2;
-  max-width: 55%;                          /* leaves right side open */
 }
 
 .hero__sub {
-  margin-top: 6px;
-  font-size: 0.75rem;
+  margin-top: 5px;
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--text-body);
-  max-width: 55%;
+  line-height: 1.45;
 }
 
-/* ── CARDS — journal entries, no outline, left-aligned ── */
-.cards {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  padding-left: 4px;
-  max-width: 55%;      /* leaves right side open for photos */
-}
-
+/* ── CARDS (Journal entries) ── */
 .card {
   background: transparent;
   border: none;
   padding: 0;
 }
 
-/* Thin left accent line — journal margin rule */
 .card__title {
   font-size: 0.65rem;
   font-weight: 800;
@@ -303,29 +357,24 @@ body::before {
   font-size: 0.73rem;
   font-weight: 600;
   color: var(--text-body);
-  line-height: 1.65;
+  line-height: 1.6;
   padding-left: 10px;
 }
 
-/* ── QUOTE — plain journal italic, no outline ── */
-.quote-section {
-  padding: var(--space-sm) 0;
-}
-
+/* ── QUOTE (Placed under Card 3 in Entry 4) ── */
 .quote {
   background: transparent;
   border: none;
   padding: 0;
-  padding-left: 4px;
-  max-width: 58%;
+  margin-top: 10px;
 }
 
 .quote__text {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--text-main);
   font-style: italic;
-  line-height: 1.65;
+  line-height: 1.5;
   padding-left: 8px;
   border-left: 2px solid var(--pink-border);
 }
@@ -333,7 +382,7 @@ body::before {
 /* ── FOOTER ── */
 .footer {
   text-align: center;
-  padding: var(--space-md);
+  padding: var(--space-md) 0 var(--space-lg);
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-subtle);

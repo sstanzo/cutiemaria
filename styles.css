@@ -60,27 +60,27 @@ body {
   padding: 20px 16px 0;
 }
 
-/* Player card — outline only, no fill, no blur */
+/* Player card — scaled down, outline only */
 .player {
   width: 100%;
-  max-width: 390px;
+  max-width: 300px;              /* smaller than before */
   background: transparent;
   border: 1.5px solid var(--pink-border);
   border-radius: var(--radius-lg);
-  padding: 12px 16px 10px;
+  padding: 9px 13px 8px;
   display: grid;
-  grid-template-columns: 50px 1fr auto;
+  grid-template-columns: 38px 1fr auto;
   grid-template-rows: auto auto;
-  gap: 6px 12px;
+  gap: 5px 10px;
   align-items: center;
 }
 
 /* Album art */
 .player__art {
   grid-row: 1 / 3;
-  width: 50px;
-  height: 50px;
-  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
   border: 1.5px solid var(--pink-border);
   overflow: hidden;
 }
@@ -95,14 +95,14 @@ body {
 .player__info  { grid-column: 2; grid-row: 1; }
 
 .player__track {
-  font-size: 0.92rem;
+  font-size: 0.78rem;
   font-weight: 800;
   color: var(--text-head);
   line-height: 1.2;
 }
 
 .player__artist {
-  font-size: 0.75rem;
+  font-size: 0.65rem;
   font-weight: 600;
   color: var(--text-body);
   margin-top: 1px;
@@ -193,72 +193,79 @@ body {
 
 /* ── HERO ── */
 .hero {
-  text-align: center;
+  text-align: left;
   padding: var(--space-lg) 0 var(--space-md);
 }
 
 .hero__title {
-  font-size: clamp(2rem, 9vw, 2.8rem);
+  font-size: clamp(1.6rem, 7vw, 2.2rem);
   font-weight: 900;
   color: var(--text-head);
   letter-spacing: -0.02em;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .hero__sub {
   margin-top: var(--space-sm);
-  font-size: 0.97rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-body);
 }
 
-/* ── CARDS — outline rectangles, no fill ── */
+/* ── CARDS — journal entries, no outline, left-aligned ── */
 .cards {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: var(--space-md);
+  padding-left: 4px;    /* slight left indent for journal feel */
 }
 
 .card {
   background: transparent;
-  border: 1.5px solid var(--pink-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-md);
+  border: none;
+  padding: 0;
 }
 
+/* Thin left accent line — like a journal margin rule */
 .card__title {
-  font-size: 1rem;
+  font-size: 0.72rem;
   font-weight: 800;
   color: var(--text-head);
-  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+  padding-left: 10px;
+  border-left: 2px solid var(--pink-border);
 }
 
 .card__text {
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-body);
-  line-height: 1.6;
+  line-height: 1.7;
+  padding-left: 12px;
 }
 
-/* ── QUOTE — outline rectangle ── */
+/* ── QUOTE — plain journal italic, no outline ── */
 .quote-section {
-  text-align: center;
   padding: var(--space-sm) 0;
 }
 
 .quote {
   background: transparent;
-  border: 1.5px solid var(--pink-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-lg) var(--space-md);
+  border: none;
+  padding: 0;
+  padding-left: 4px;
 }
 
 .quote__text {
-  font-size: clamp(1rem, 5vw, 1.3rem);
-  font-weight: 800;
+  font-size: 0.9rem;
+  font-weight: 700;
   color: var(--text-main);
   font-style: italic;
-  line-height: 1.5;
+  line-height: 1.6;
+  padding-left: 10px;
+  border-left: 2px solid var(--pink-border);
 }
 
 /* ── FOOTER ── */

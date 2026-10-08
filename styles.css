@@ -1,64 +1,57 @@
-/* ============================================================
+﻿/* ============================================================
    styles.css  |  Pink Gift Website
-   Sections: Reset, Variables, Base, Player, Main, Cards,
-             Quote, Footer
-   iPhone-first layout (390px base), scales up cleanly.
+   Sections: Reset, Variables, Base, Player, Main,
+             Hero, Cards, Quote, Footer
+   iPhone-first (390px), scales up centered.
    ============================================================ */
 
 /* ── RESET ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-img { display: block; max-width: 100%; }
-a  { text-decoration: none; color: inherit; }
+img    { display: block; max-width: 100%; }
+a      { text-decoration: none; color: inherit; }
 button { border: none; background: none; cursor: pointer; }
 
 /* ── VARIABLES ── */
 :root {
-  /* Pink palette */
-  --bg:         #F2739D;   /* bright vivid pink */
-  --pink-deep:  #c0285a;
-  --white:      #ffffff;
-  --text-dark:  #3d0b24;
-  --text-mid:   #7a2c4e;
+  --bg:          #F0BDCF;   /* soft but dense pink */
+  --pink-dark:   #B5476E;   /* headings / icons */
+  --pink-mid:    #C96088;   /* subtext */
+  --pink-border: #D98AAA;   /* outline color */
+  --white:       #ffffff;
 
-  /* Glass — very transparent frosted */
-  --glass-bg:       rgba(255, 255, 255, 0.10);
-  --glass-border:   rgba(255, 255, 255, 0.30);
-  --glass-shadow:   0 8px 40px rgba(120, 0, 50, 0.15), 0 1.5px 0 rgba(255,255,255,0.35) inset;
-  --glass-blur:     blur(24px) saturate(160%);
+  --font:        "Nunito", sans-serif;
 
-  /* Typography */
-  --font: "Nunito", sans-serif;
-
-  /* Spacing */
   --space-sm: 0.75rem;
   --space-md: 1.25rem;
   --space-lg: 2.5rem;
   --space-xl: 4rem;
 
-  /* Radius */
+  --radius-sm:   12px;
   --radius-md:   18px;
-  --radius-lg:   28px;
+  --radius-lg:   26px;
   --radius-full: 9999px;
 
-  /* Player height — used to offset page content */
-  --player-height: 150px;
+  --player-height: 136px;   /* used to push page content below player */
 }
 
 /* ── BASE ── */
 html {
   scroll-behavior: smooth;
   min-height: 100%;
-  background: #F2739D;   /* fallback so html element is also pink */
+  background: var(--bg);
 }
 
 body {
   font-family: var(--font);
-  color: var(--text-dark);
+  color: var(--pink-dark);
   min-height: 100dvh;
-  background: #F2739D;
+  background: var(--bg);
 }
 
-/* ── PLAYER WRAP (sticky fixed centered at top) ── */
+/* ============================================================
+   MUSIC PLAYER  — fixed, centered at top
+   ============================================================ */
+
 .player-wrap {
   position: fixed;
   top: 0;
@@ -67,82 +60,70 @@ body {
   z-index: 200;
   display: flex;
   justify-content: center;
-  padding: 16px 16px 0;
-  /* subtle top gradient so player blends with page */
-  background: linear-gradient(to bottom, #F2739D 60%, transparent 100%);
+  padding: 14px 16px 0;
+  background: var(--bg);   /* same as page — blends, no gradient */
 }
 
-/* ── PLAYER CARD (iOS 27 glass) ── */
+/* Player card — outline only, no fill, no blur */
 .player {
   width: 100%;
-  max-width: 390px;          /* iPhone 14/15/16 Pro width */
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1.5px solid var(--glass-border);
+  max-width: 390px;
+  background: transparent;
+  border: 1.5px solid var(--pink-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--glass-shadow);
-  padding: 14px 18px 12px;
+  padding: 12px 16px 10px;
   display: grid;
-  grid-template-columns: 52px 1fr auto;
+  grid-template-columns: 50px 1fr auto;
   grid-template-rows: auto auto;
   gap: 6px 12px;
   align-items: center;
 }
 
-/* Album art placeholder */
+/* Album art */
 .player__art {
   grid-row: 1 / 3;
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-  background: rgba(255,255,255,0.3);
-  border: 1px solid rgba(255,255,255,0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  border: 1.5px solid var(--pink-border);
   overflow: hidden;
 }
 
 .player__art-inner {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, #ff6fa8, #ff9dbf, #fff0f6);
-  border-radius: inherit;
+  background: linear-gradient(135deg, #E8A0B8, #F5D0DF);
 }
 
 /* Track info */
-.player__info {
-  grid-column: 2;
-  grid-row: 1;
-}
+.player__info  { grid-column: 2; grid-row: 1; }
 
 .player__track {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 800;
-  color: #3d0b24;
+  color: var(--pink-dark);
   line-height: 1.2;
 }
 
 .player__artist {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  color: #b05478;
+  color: var(--pink-mid);
   margin-top: 1px;
 }
 
-/* Control buttons */
+/* Controls */
 .player__controls {
   grid-column: 3;
   grid-row: 1;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 
 .ctrl-btn {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
@@ -150,26 +131,25 @@ body {
   transition: background 0.15s, transform 0.1s;
 }
 
-.ctrl-btn svg {
-  width: 18px;
-  height: 18px;
-  fill: #3d0b24;
-}
-
-.ctrl-btn:hover  { background: rgba(180,60,100,0.12); }
+.ctrl-btn:hover  { background: rgba(180, 70, 110, 0.10); }
 .ctrl-btn:active { transform: scale(0.9); }
 
-.ctrl-btn--play {
-  width: 38px;
-  height: 38px;
-  background: rgba(180,60,100,0.18);
-  border: 1px solid rgba(180,60,100,0.3);
+.ctrl-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: var(--pink-dark);
 }
 
-.ctrl-btn--play svg { width: 20px; height: 20px; }
-.ctrl-btn--play:hover { background: rgba(180,60,100,0.28); }
+.ctrl-btn--play {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--pink-border);
+  border-radius: var(--radius-full);
+}
 
-/* Progress row */
+.ctrl-btn--play svg { width: 19px; height: 19px; }
+
+/* Progress */
 .player__progress {
   grid-column: 2 / 4;
   grid-row: 2;
@@ -177,8 +157,8 @@ body {
 
 .progress-bar {
   width: 100%;
-  height: 4px;
-  background: rgba(180,60,100,0.2);
+  height: 3px;
+  background: rgba(180, 70, 110, 0.18);
   border-radius: var(--radius-full);
   overflow: hidden;
 }
@@ -186,7 +166,7 @@ body {
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: #d63a6e;
+  background: var(--pink-dark);
   border-radius: var(--radius-full);
   transition: width 0.5s linear;
 }
@@ -194,18 +174,20 @@ body {
 .player__time {
   display: flex;
   justify-content: space-between;
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 600;
-  color: #b05478;
+  color: var(--pink-mid);
   margin-top: 4px;
 }
 
-/* ── MAIN CONTENT ── */
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+
 .main {
-  /* Push content below fixed player */
-  padding-top: calc(var(--player-height) + 24px);
+  padding-top: calc(var(--player-height) + 16px);
   padding-bottom: var(--space-xl);
-  max-width: 430px;
+  max-width: 390px;
   margin-inline: auto;
   padding-inline: 20px;
 }
@@ -220,22 +202,21 @@ body {
 }
 
 .hero__title {
-  font-size: clamp(2.2rem, 9vw, 3rem);
+  font-size: clamp(2rem, 9vw, 2.8rem);
   font-weight: 900;
-  color: #3d0b24;
+  color: var(--pink-dark);
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
 
 .hero__sub {
   margin-top: var(--space-sm);
-  font-size: 1rem;
+  font-size: 0.97rem;
   font-weight: 600;
-  color: #b05478;
-  letter-spacing: 0.01em;
+  color: var(--pink-mid);
 }
 
-/* ── CARDS ── */
+/* ── CARDS — outline rectangles, no fill ── */
 .cards {
   display: flex;
   flex-direction: column;
@@ -243,68 +224,62 @@ body {
 }
 
 .card {
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1.5px solid var(--glass-border);
+  background: transparent;
+  border: 1.5px solid var(--pink-border);
   border-radius: var(--radius-md);
-  box-shadow: var(--glass-shadow);
-  padding: var(--space-md) var(--space-md);
+  padding: var(--space-md);
 }
 
 .card__title {
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 800;
-  color: #3d0b24;
-  margin-bottom: 6px;
+  color: var(--pink-dark);
+  margin-bottom: 5px;
 }
 
 .card__text {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  color: #b05478;
+  color: var(--pink-mid);
   line-height: 1.6;
 }
 
-/* ── QUOTE ── */
+/* ── QUOTE — outline rectangle ── */
 .quote-section {
   text-align: center;
-  padding: var(--space-md) 0;
+  padding: var(--space-sm) 0;
 }
 
 .quote {
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1.5px solid var(--glass-border);
+  background: transparent;
+  border: 1.5px solid var(--pink-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--glass-shadow);
   padding: var(--space-lg) var(--space-md);
-  list-style: none;
 }
 
 .quote__text {
-  font-size: clamp(1.1rem, 5vw, 1.4rem);
+  font-size: clamp(1rem, 5vw, 1.3rem);
   font-weight: 800;
-  color: #3d0b24;
+  color: var(--pink-dark);
   font-style: italic;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 /* ── FOOTER ── */
 .footer {
   text-align: center;
   padding: var(--space-md);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #b05478;
+  color: var(--pink-mid);
 }
 
 /* ── UTILITY ── */
 .hidden { display: none !important; }
 
-/* ── WIDER SCREENS: keep iPhone feel, just center it ── */
-@media (min-width: 600px) {
-  .player { max-width: 420px; }
-  .main   { max-width: 420px; }
+/* ── WIDER SCREENS: center the iPhone column ── */
+@media (min-width: 500px) {
+  .player-wrap { padding-inline: 0; }
+  .player      { max-width: 390px; }
+  .main        { max-width: 390px; }
 }

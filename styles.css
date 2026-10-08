@@ -405,6 +405,18 @@ body {
   text-align: center;
 }
 
+.letter-note {
+  width: min(100%, 760px);
+  align-self: center;
+}
+
+.letter-note img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 18px rgba(160, 45, 80, 0.14));
+}
+
 /* ── FOOTER ── */
 .footer {
   text-align: center;

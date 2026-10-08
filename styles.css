@@ -197,20 +197,50 @@ body {
   overflow: hidden;
 }
 
-.player__art-inner {
+.player__art-image {
+  display: block;
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, #E8A0B8, #F5D0DF);
+  object-fit: cover;
 }
 
 /* Track info */
-.player__info  { grid-column: 2; grid-row: 1; padding-right: 24px; }
+.player__info  { grid-column: 2; grid-row: 1; min-width: 0; padding-right: 24px; }
 
 .player__track {
+  overflow: hidden;
   font-size: 0.78rem;
   font-weight: 800;
   color: var(--text-head);
   line-height: 1.2;
+  white-space: nowrap;
+}
+
+.player__track-marquee {
+  width: max-content;
+}
+
+.player__track-copy {
+  display: inline-block;
+  padding-right: 2rem;
+  white-space: nowrap;
+}
+
+.player__track.is-overflowing .player__track-marquee {
+  display: flex;
+  animation: player-title-marquee 14s linear infinite;
+}
+
+.player__track-copy--clone {
+  display: none;
+}
+
+.player__track.is-overflowing .player__track-copy--clone {
+  display: inline-block;
+}
+
+@keyframes player-title-marquee {
+  to { transform: translateX(-50%); }
 }
 
 .player__artist {

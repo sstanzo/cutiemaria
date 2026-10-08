@@ -1,92 +1,88 @@
-﻿/* ============================================================
+/* ============================================================
    main.js  |  Music Player Logic
-   Sections: State, Elements, Controls, Progress, Init
-   ============================================================
-   To connect real audio: set AUDIO_SRC to a file or URL.
    ============================================================ */
 
-// ── CONFIG ── (replace src with a real audio file when ready)
-const AUDIO_SRC = "";        // e.g. "audio/song.mp3"
-const TOTAL_SECONDS = 204;   // 3:24 — matches displayed duration
+const AUDIO_SRC = "audio/there-is-a-light-that-never-goes-out-piano-cover.mp3";
 
-// ── STATE ──
 let isPlaying = false;
-let currentSeconds = 0;
-let intervalId = null;
-let audio = null;
+const audio = new Audio(AUDIO_SRC);
+audio.preload = "metadata";
 
-// ── ELEMENTS ──
-const playBtn      = document.getElementById("playBtn");
-const iconPlay     = playBtn.querySelector(".icon-play");
-const iconPause    = playBtn.querySelector(".icon-pause");
+const playBtn = document.getElementById("playBtn");
+const iconPlay = playBtn.querySelector(".icon-play");
+const iconPause = playBtn.querySelector(".icon-pause");
 const progressFill = document.getElementById("progressFill");
-const currentTime  = document.getElementById("currentTime");
+const currentTime = document.getElementById("currentTime");
+const duration = document.getElementById("duration");
+const trackTitle = document.getElementById("trackTitle");
+const trackCopy = trackTitle.querySelector(".player__track-copy");
 
-// ── HELPERS ──
 function formatTime(seconds) {
-  const m = Math.floor(seconds / 60);
-  const s = Math.floor(seconds % 60).toString().padStart(2, "0");
-  return `${m}:${s}`;
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = Math.floor(seconds % 60).toString().padStart(2, "0");
+  return `${minutes}:${remainingSeconds}`;
+}
+
+function setPlaying(playing) {
+  isPlaying = playing;
+  iconPlay.classList.toggle("hidden", playing);
+  iconPause.classList.toggle("hidden", !playing);
+  playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
 }
 
 function updateProgress() {
-  if (currentSeconds >= TOTAL_SECONDS) {
-    pause();
-    currentSeconds = 0;
-  }
-  const pct = (currentSeconds / TOTAL_SECONDS) * 100;
-  progressFill.style.width = `${pct}%`;
-  currentTime.textContent  = formatTime(currentSeconds);
+  const totalSeconds = Number.isFinite(audio.duration) ? audio.duration : 0;
+  const elapsedSeconds = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+  const progress = totalSeconds > 0 ? (elapsedSeconds / totalSeconds) * 100 : 0;
+
+  progressFill.style.width = `${progress}%`;
+  currentTime.textContent = formatTime(elapsedSeconds);
+  duration.textContent = totalSeconds > 0 ? formatTime(totalSeconds) : "0:00";
 }
 
-// ── PLAY / PAUSE ──
-function play() {
-  isPlaying = true;
-  iconPlay.classList.add("hidden");
-  iconPause.classList.remove("hidden");
+function updateTrackMarquee() {
+  const isOverflowing = trackCopy.getBoundingClientRect().width > trackTitle.clientWidth + 1;
+  trackTitle.classList.toggle("is-overflowing", isOverflowing);
+}
 
-  // Use real Audio if src is set
-  if (AUDIO_SRC) {
-    if (!audio) audio = new Audio(AUDIO_SRC);
-    audio.currentTime = currentSeconds;
-    audio.play();
-    audio.addEventListener("timeupdate", () => {
-      currentSeconds = audio.currentTime;
-      updateProgress();
-    });
-  } else {
-    // Simulate progress when no file is attached
-    intervalId = setInterval(() => {
-      currentSeconds++;
-      updateProgress();
-    }, 1000);
+async function play() {
+  try {
+    await audio.play();
+    setPlaying(true);
+  } catch (error) {
+    setPlaying(false);
+    console.error("Audio playback could not start.", error);
   }
 }
 
 function pause() {
-  isPlaying = false;
-  iconPlay.classList.remove("hidden");
-  iconPause.classList.add("hidden");
-  clearInterval(intervalId);
-  if (audio) audio.pause();
+  audio.pause();
+  setPlaying(false);
 }
 
-// ── CONTROLS ──
+function restartTrack() {
+  audio.currentTime = 0;
+  updateProgress();
+}
+
 playBtn.addEventListener("click", () => {
   isPlaying ? pause() : play();
 });
 
-document.getElementById("prevBtn").addEventListener("click", () => {
-  currentSeconds = 0;
-  updateProgress();
-  if (isPlaying) { pause(); play(); }
-});
+document.getElementById("prevBtn").addEventListener("click", restartTrack);
+document.getElementById("nextBtn").addEventListener("click", restartTrack);
 
-document.getElementById("nextBtn").addEventListener("click", () => {
-  currentSeconds = 0;
+audio.addEventListener("loadedmetadata", updateProgress);
+audio.addEventListener("durationchange", updateProgress);
+audio.addEventListener("timeupdate", updateProgress);
+audio.addEventListener("ended", () => {
+  audio.currentTime = 0;
+  setPlaying(false);
   updateProgress();
-  if (isPlaying) { pause(); play(); }
 });
+audio.addEventListener("pause", () => setPlaying(false));
 
-// ── INIT ──
+window.addEventListener("resize", updateTrackMarquee);
+window.addEventListener("load", updateTrackMarquee);
+updateTrackMarquee();
 updateProgress();

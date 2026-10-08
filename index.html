@@ -28,11 +28,16 @@
         </svg>
 
         <div class="player__art">
-          <div class="player__art-inner"></div>
+          <img class="player__art-image" src="images/the-smiths-cover.png" alt="" />
         </div>
         <div class="player__info">
-          <p class="player__track">Our Song</p>
-          <p class="player__artist">Just for you</p>
+          <div class="player__track" id="trackTitle">
+            <div class="player__track-marquee">
+              <span class="player__track-copy">There Is a Light That Never Goes Out (Piano Cover)</span>
+              <span class="player__track-copy player__track-copy--clone" aria-hidden="true">There Is a Light That Never Goes Out (Piano Cover)</span>
+            </div>
+          </div>
+          <p class="player__artist">The Smiths</p>
         </div>
         <div class="player__controls">
           <button class="ctrl-btn" id="prevBtn" aria-label="Previous">
@@ -52,7 +57,7 @@
           </div>
           <div class="player__time">
             <span id="currentTime">0:00</span>
-            <span id="duration">3:24</span>
+            <span id="duration">0:00</span>
           </div>
         </div>
       </div>

@@ -3,6 +3,7 @@
    ============================================================ */
 
 const AUDIO_SRC = "audio/BTS V - Snow Flower (feat. Peakboy) Christmas Piano Cover.mp3";
+const START_AT_SECONDS = 5;
 
 let isPlaying = false;
 const audio = new Audio(AUDIO_SRC);
@@ -47,6 +48,9 @@ function updateTrackMarquee() {
 
 async function play() {
   try {
+    if (audio.currentTime < START_AT_SECONDS) {
+      audio.currentTime = START_AT_SECONDS;
+    }
     await audio.play();
     setPlaying(true);
   } catch (error) {

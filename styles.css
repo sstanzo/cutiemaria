@@ -1,5 +1,5 @@
 /* ============================================================
-   styles.css  |  Pink Gift Website
+   styles.css  |  Purple Gift Website
    Sections: Reset, Variables, Base, Player, Main,
              Hero, Cards, Quote, Footer
    iPhone-first (390px), scales up centered.
@@ -13,12 +13,12 @@ button { border: none; background: none; cursor: pointer; }
 
 /* ── VARIABLES ── */
 :root {
-  --bg:          #EDB3C7;   /* rich dense oil painted pink base */
-  --text-main:   #B85F7D;   /* main text */
-  --text-head:   #C26483;   /* headings */
-  --text-body:   #A95D76;   /* body text */
-  --text-subtle: #D28AA1;   /* very subtle / timestamps */
-  --pink-border: #D28AA1;   /* outline color (matches subtle) */
+  --bg:           #CDB3ED;  /* rich dense oil painted purple base */
+  --text-main:    #885FB8;  /* main text */
+  --text-head:    #9064C2;  /* headings */
+  --text-body:    #815DA9;  /* body text */
+  --text-subtle:  #AD8AD2;  /* very subtle / timestamps */
+  --purple-border:#AD8AD2;  /* outline color (matches subtle) */
   --white:       #ffffff;
 
   --font:        "Nunito", sans-serif;
@@ -64,34 +64,34 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-color: #EDB3C7;
+  background-color: #CDB3ED;
   background-image:
     /* Layer 1: Vivid impressionist oil paint swathes reaching top (0%) and bottom (100%) */
-    radial-gradient(ellipse 100% 50% at 50% 0%, rgba(255, 205, 222, 0.85) 0%, transparent 62%),
-    radial-gradient(ellipse 100% 50% at 50% 100%, rgba(215, 110, 145, 0.75) 0%, transparent 65%),
-    radial-gradient(ellipse 80% 55% at 90% 18%, rgba(218, 115, 150, 0.65) 0%, transparent 65%),
-    radial-gradient(ellipse 75% 65% at 8% 28%, rgba(255, 218, 232, 0.80) 0%, transparent 62%),
-    radial-gradient(ellipse 90% 60% at 88% 65%, rgba(208, 98, 138, 0.60) 0%, transparent 70%),
-    radial-gradient(ellipse 70% 55% at 10% 78%, rgba(228, 130, 165, 0.70) 0%, transparent 65%),
-    radial-gradient(ellipse 65% 75% at 50% 50%, rgba(250, 185, 208, 0.55) 0%, transparent 75%),
+    radial-gradient(ellipse 100% 50% at 50% 0%, rgba(228, 205, 255, 0.85) 0%, transparent 62%),
+    radial-gradient(ellipse 100% 50% at 50% 100%, rgba(159, 110, 215, 0.75) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 55% at 90% 18%, rgba(162, 115, 218, 0.65) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 65% at 8% 28%, rgba(234, 218, 255, 0.80) 0%, transparent 62%),
+    radial-gradient(ellipse 90% 60% at 88% 65%, rgba(146, 98, 208, 0.60) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 55% at 10% 78%, rgba(173, 130, 228, 0.70) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 75% at 50% 50%, rgba(214, 185, 250, 0.55) 0%, transparent 75%),
     /* Layer 2: Directional brush / palette-knife stroke sweeps */
-    linear-gradient(132deg, transparent 10%, rgba(212, 105, 142, 0.35) 38%, transparent 65%),
-    linear-gradient(42deg, transparent 20%, rgba(255, 210, 228, 0.45) 50%, transparent 75%),
-    linear-gradient(-35deg, transparent 30%, rgba(200, 90, 130, 0.25) 55%, transparent 80%),
+    linear-gradient(132deg, transparent 10%, rgba(154, 105, 212, 0.35) 38%, transparent 65%),
+    linear-gradient(42deg, transparent 20%, rgba(228, 210, 255, 0.45) 50%, transparent 75%),
+    linear-gradient(-35deg, transparent 30%, rgba(138, 90, 200, 0.25) 55%, transparent 80%),
     /* Layer 3: Distinct oil paint bristle & impasto texture */
     repeating-linear-gradient(
       115deg,
       transparent 0px,
       transparent 18px,
-      rgba(195, 85, 125, 0.08) 19px,
-      rgba(255, 225, 238, 0.10) 22px,
+      rgba(133, 85, 195, 0.08) 19px,
+      rgba(236, 225, 255, 0.10) 22px,
       transparent 26px
     ),
     repeating-linear-gradient(
       -65deg,
       transparent 0px,
       transparent 28px,
-      rgba(215, 110, 148, 0.08) 29px,
+      rgba(156, 110, 215, 0.08) 29px,
       transparent 35px
     );
 }
@@ -129,10 +129,10 @@ body {
 .player {
   width: 100%;
   max-width: 320px;
-  background: rgba(255, 245, 248, 0.25);
-  border: 1.5px solid var(--pink-border);
+  background: rgba(250, 245, 255, 0.25);
+  border: 1.5px solid var(--purple-border);
   border-radius: 12px;
-  box-shadow: 0 4px 18px rgba(180, 50, 95, 0.12);
+  box-shadow: 0 4px 18px rgba(109, 50, 180, 0.12);
   padding: 8px 13px 7px;
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr);
@@ -142,15 +142,15 @@ body {
   position: relative;
 }
 
-/* Pink filled heart — inside the player's top-right corner */
+/* Purple filled heart — inside the player's top-right corner */
 .player__heart {
   position: absolute;
   top: 8px;
   right: 9px;
   width: 16px;
   height: 16px;
-  fill: #C26483;
-  filter: drop-shadow(0 1px 2px rgba(180,60,100,0.25));
+  fill: #9064C2;
+  filter: drop-shadow(0 1px 2px rgba(116,60,180,0.25));
 }
 
 /* Album art — soft rounded corners */
@@ -159,7 +159,7 @@ body {
   width: 34px;
   height: 34px;
   border-radius: 10px;           /* soft rounded, not sharp */
-  border: 1.5px solid var(--pink-border);
+  border: 1.5px solid var(--purple-border);
   overflow: hidden;
 }
 
@@ -236,7 +236,7 @@ body {
   transition: background 0.15s, transform 0.1s;
 }
 
-.ctrl-btn:hover  { background: rgba(180, 70, 110, 0.10); }
+.ctrl-btn:hover  { background: rgba(118, 70, 180, 0.10); }
 .ctrl-btn:active { transform: scale(0.9); }
 
 .ctrl-btn svg {
@@ -248,7 +248,7 @@ body {
 .ctrl-btn--play {
   width: 36px;
   height: 36px;
-  border: 1.5px solid var(--pink-border);
+  border: 1.5px solid var(--purple-border);
   border-radius: var(--radius-full);
 }
 
@@ -263,7 +263,7 @@ body {
 .progress-bar {
   width: 100%;
   height: 3px;
-  background: rgba(180, 70, 110, 0.15);
+  background: rgba(118, 70, 180, 0.15);
   border-radius: var(--radius-full);
   overflow: hidden;
 }
@@ -307,10 +307,10 @@ body {
   max-width: 860px;
   margin-inline: auto;
   padding: clamp(20px, 4.5vw, 42px);
-  background: rgba(255, 242, 247, 0.42);
-  border: 1px solid rgba(210, 138, 161, 0.42);
+  background: rgba(247, 242, 255, 0.42);
+  border: 1px solid rgba(173, 138, 210, 0.42);
   border-radius: 22px;
-  box-shadow: 0 8px 28px rgba(160, 45, 80, 0.09);
+  box-shadow: 0 8px 28px rgba(102, 45, 160, 0.09);
 }
 
 .letter__header {
@@ -338,7 +338,7 @@ body {
 .letter__body {
   max-width: 760px;
   margin-inline: auto;
-  color: #87485F;
+  color: #634887;
   font-family: "Lora", Georgia, serif;
   font-size: clamp(0.92rem, 1.8vw, 1rem);
   line-height: 1.72;
@@ -418,7 +418,7 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 8px 18px rgba(160, 45, 80, 0.14));
+  filter: drop-shadow(0 8px 18px rgba(102, 45, 160, 0.14));
 }
 
 .letter-mascot {
@@ -430,7 +430,7 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 6px 14px rgba(160, 45, 80, 0.12));
+  filter: drop-shadow(0 6px 14px rgba(102, 45, 160, 0.12));
 }
 
 /* ── FOOTER ── */

@@ -654,12 +654,13 @@
         const launchYearGreeting = document.getElementById("launchYearGreeting");
         const yearCountdown = document.getElementById("yearCountdown");
         const mainReplay = document.getElementById("mainReplay");
+        const previewMode = new URLSearchParams(window.location.search).get("preview") === "1";
         // Costa Rica stays on UTC−06:00, so midnight Jan 1 is 06:00 UTC.
         const costaRicaNewYear = Date.UTC(2027, 0, 1, 6, 0, 0);
         let creditsTimer;
 
         const startFirework = () => {
-          if (Date.now() < costaRicaNewYear) return;
+          if (!previewMode && Date.now() < costaRicaNewYear) return;
           window.clearTimeout(creditsTimer);
           fireworkScene.setAttribute("aria-hidden", "false");
           storyCredits.classList.remove("is-rolling", "is-manual", "is-finished");
@@ -725,6 +726,12 @@
         });
 
         const updateNewYearCountdown = () => {
+          if (previewMode) {
+            yearCountdown.hidden = true;
+            launchYearGreeting.disabled = false;
+            mainReplay.disabled = false;
+            return;
+          }
           const remaining = costaRicaNewYear - Date.now();
           const canLaunch = remaining <= 0;
           launchYearGreeting.disabled = !canLaunch;

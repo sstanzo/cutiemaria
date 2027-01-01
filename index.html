@@ -339,6 +339,24 @@
         background: rgba(151, 104, 203, 0.95);
       }
 
+      .main-replay {
+        margin-bottom: 14px;
+        border: 1px solid rgba(157, 119, 198, 0.72);
+        border-radius: 999px;
+        padding: 9px 19px;
+        color: #8055b1;
+        background: rgba(250, 245, 255, 0.62);
+        box-shadow: 0 5px 18px rgba(108, 74, 147, 0.12);
+        font: 700 1.25rem "Caveat", cursive;
+        cursor: pointer;
+        transition: opacity 300ms ease, transform 300ms ease, background-color 300ms ease;
+      }
+
+      .main-replay:hover {
+        transform: translateY(-2px);
+        background: rgba(250, 245, 255, 0.9);
+      }
+
       @keyframes credits-rise {
         from { transform: translateY(100vh); }
         to { transform: translateY(calc(-100% + 76vh)); }
@@ -458,104 +476,6 @@
         </div>
       </section>
     </div>
-    <script>
-      (() => {
-        const loadingScreen = document.getElementById("loadingScreen");
-        if (!loadingScreen) return;
-
-        const pageLoaded = document.readyState === "complete"
-          ? Promise.resolve()
-          : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
-        const loadingFallback = new Promise((resolve) => window.setTimeout(resolve, 5000));
-        const minimumDisplayTime = new Promise((resolve) => window.setTimeout(resolve, 700));
-        const fireworkScene = document.getElementById("fireworkScene");
-        const storyCredits = document.getElementById("storyCredits");
-        const creditsRoll = storyCredits?.querySelector(".credits-roll");
-        let creditsTimer;
-
-        const startFirework = () => {
-          window.clearTimeout(creditsTimer);
-          storyCredits.classList.remove("is-rolling", "is-manual", "is-finished");
-          storyCredits.setAttribute("aria-hidden", "true");
-          storyCredits.scrollTop = 0;
-          creditsRoll.style.animation = "";
-          creditsRoll.style.transform = "";
-          fireworkScene.classList.remove("is-running", "is-leaving");
-          void fireworkScene.offsetWidth;
-          requestAnimationFrame(() => {
-            fireworkScene.classList.add("is-running");
-            creditsTimer = window.setTimeout(() => {
-              storyCredits.setAttribute("aria-hidden", "false");
-              storyCredits.classList.add("is-rolling");
-            }, 8250);
-          });
-        };
-
-        storyCredits?.addEventListener("wheel", () => {
-          if (!storyCredits.classList.contains("is-rolling")) return;
-          storyCredits.classList.remove("is-rolling");
-          storyCredits.classList.add("is-manual");
-          creditsRoll.style.animation = "none";
-          creditsRoll.style.transform = "none";
-          storyCredits.scrollTop = 0;
-        }, { passive: true });
-
-        storyCredits?.addEventListener("touchstart", () => {
-          if (!storyCredits.classList.contains("is-rolling")) return;
-          storyCredits.classList.remove("is-rolling");
-          storyCredits.classList.add("is-manual");
-          creditsRoll.style.animation = "none";
-          creditsRoll.style.transform = "none";
-          storyCredits.scrollTop = 0;
-        }, { passive: true, once: false });
-
-        window.addEventListener("keydown", (event) => {
-          if (!storyCredits.classList.contains("is-rolling")) return;
-          if (!["ArrowDown", "PageDown", " ", "End"].includes(event.key)) return;
-          storyCredits.classList.remove("is-rolling");
-          storyCredits.classList.add("is-manual");
-          creditsRoll.style.animation = "none";
-          creditsRoll.style.transform = "none";
-          storyCredits.scrollTop = 0;
-        });
-
-        creditsRoll?.addEventListener("animationend", (event) => {
-          if (event.animationName !== "credits-rise") return;
-          storyCredits.classList.remove("is-rolling");
-          storyCredits.classList.add("is-finished");
-        });
-
-        document.getElementById("returnToPage")?.addEventListener("click", () => {
-          window.clearTimeout(creditsTimer);
-          fireworkScene.classList.add("is-leaving");
-          window.setTimeout(() => {
-            fireworkScene.classList.remove("is-running", "is-leaving");
-            storyCredits.classList.remove("is-rolling", "is-manual", "is-finished");
-            storyCredits.setAttribute("aria-hidden", "true");
-          }, 1000);
-        });
-
-        document.getElementById("replayFirework")?.addEventListener("click", startFirework);
-
-        Promise.all([Promise.race([pageLoaded, loadingFallback]), minimumDisplayTime]).then(() => {
-          loadingScreen.classList.add("is-ready");
-          loadingScreen.setAttribute("aria-hidden", "true");
-          window.setTimeout(() => {
-            const yearGreeting = document.getElementById("yearGreeting");
-            if (!yearGreeting) return;
-            yearGreeting.classList.add("is-visible");
-            yearGreeting.setAttribute("aria-hidden", "false");
-            yearGreeting.querySelector("button").addEventListener("click", () => {
-              yearGreeting.classList.remove("is-visible");
-              yearGreeting.setAttribute("aria-hidden", "true");
-              fireworkScene.setAttribute("aria-hidden", "false");
-              startFirework();
-            }, { once: true });
-          }, 1500);
-        });
-      })();
-    </script>
-
     <!-- ── FULL-BLEED OIL PAINTED CANVAS BACKGROUND ── -->
     <div class="oil-canvas-bg" aria-hidden="true"></div>
 
@@ -666,8 +586,101 @@
 
     <!-- FOOTER -->
     <footer class="footer">
+      <button type="button" class="main-replay" id="mainReplay">Volver a ver mi sorpresa</button>
       <p>Hecho por Kiroz, solo para vos.</p>
     </footer>
+
+    <script>
+      (() => {
+        const loadingScreen = document.getElementById("loadingScreen");
+        const yearGreeting = document.getElementById("yearGreeting");
+        const fireworkScene = document.getElementById("fireworkScene");
+        const storyCredits = document.getElementById("storyCredits");
+        const creditsRoll = storyCredits.querySelector(".credits-roll");
+        let creditsTimer;
+
+        const startFirework = () => {
+          window.clearTimeout(creditsTimer);
+          fireworkScene.setAttribute("aria-hidden", "false");
+          storyCredits.classList.remove("is-rolling", "is-manual", "is-finished");
+          storyCredits.setAttribute("aria-hidden", "true");
+          storyCredits.scrollTop = 0;
+          creditsRoll.style.animation = "";
+          creditsRoll.style.transform = "";
+          fireworkScene.classList.remove("is-running", "is-leaving");
+          void fireworkScene.offsetWidth;
+          requestAnimationFrame(() => {
+            fireworkScene.classList.add("is-running");
+            creditsTimer = window.setTimeout(() => {
+              storyCredits.setAttribute("aria-hidden", "false");
+              storyCredits.classList.add("is-rolling");
+            }, 8250);
+          });
+        };
+
+        const stopCreditsForManualScroll = () => {
+          if (!storyCredits.classList.contains("is-rolling")) return;
+          storyCredits.classList.remove("is-rolling");
+          storyCredits.classList.add("is-manual");
+          creditsRoll.style.animation = "none";
+          creditsRoll.style.transform = "none";
+          storyCredits.scrollTop = 0;
+        };
+
+        storyCredits.addEventListener("wheel", stopCreditsForManualScroll, { passive: true });
+        storyCredits.addEventListener("touchstart", stopCreditsForManualScroll, { passive: true });
+        window.addEventListener("keydown", (event) => {
+          if (["ArrowDown", "PageDown", " ", "End"].includes(event.key)) stopCreditsForManualScroll();
+        });
+
+        creditsRoll.addEventListener("animationend", (event) => {
+          if (event.animationName !== "credits-rise") return;
+          const finalPosition = window.getComputedStyle(creditsRoll).transform;
+          creditsRoll.style.animation = "none";
+          creditsRoll.style.transform = finalPosition;
+          storyCredits.classList.remove("is-rolling");
+          storyCredits.classList.add("is-finished");
+        });
+
+        const returnToMainPage = () => {
+          window.clearTimeout(creditsTimer);
+          fireworkScene.classList.add("is-leaving");
+          window.setTimeout(() => {
+            fireworkScene.classList.remove("is-running", "is-leaving");
+            storyCredits.classList.remove("is-rolling", "is-manual", "is-finished");
+            storyCredits.setAttribute("aria-hidden", "true");
+          }, 1000);
+        };
+
+        document.getElementById("returnToPage").addEventListener("click", returnToMainPage);
+        document.getElementById("replayFirework").addEventListener("click", startFirework);
+        document.getElementById("mainReplay").addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          startFirework();
+        });
+
+        const pageLoaded = document.readyState === "complete"
+          ? Promise.resolve()
+          : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+        const loadingFallback = new Promise((resolve) => window.setTimeout(resolve, 5000));
+        const minimumDisplayTime = new Promise((resolve) => window.setTimeout(resolve, 700));
+
+        Promise.all([Promise.race([pageLoaded, loadingFallback]), minimumDisplayTime]).then(() => {
+          loadingScreen.classList.add("is-ready");
+          loadingScreen.setAttribute("aria-hidden", "true");
+          window.setTimeout(() => {
+            yearGreeting.classList.add("is-visible");
+            yearGreeting.setAttribute("aria-hidden", "false");
+            yearGreeting.querySelector("button").addEventListener("click", () => {
+              yearGreeting.classList.remove("is-visible");
+              yearGreeting.setAttribute("aria-hidden", "true");
+              fireworkScene.setAttribute("aria-hidden", "false");
+              startFirework();
+            }, { once: true });
+          }, 1500);
+        });
+      })();
+    </script>
 
     <script src="main.js"></script>
   </body>

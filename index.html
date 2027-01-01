@@ -73,6 +73,39 @@
         transition: width 300ms ease;
       }
 
+      #yearGreeting {
+        position: fixed;
+        inset: 0;
+        z-index: 9998;
+        display: grid;
+        place-items: center;
+        padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+        background: rgba(67, 40, 98, 0.2);
+        -webkit-backdrop-filter: blur(9px);
+        backdrop-filter: blur(9px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 300ms ease, visibility 300ms ease;
+      }
+
+      #yearGreeting.is-visible {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      #yearGreeting button {
+        border: 2px solid rgba(248, 239, 255, 0.86);
+        border-radius: 24px;
+        padding: 20px 34px;
+        color: #fffaff;
+        background: linear-gradient(145deg, #a67bd2, #8055b1);
+        box-shadow: 0 14px 38px rgba(62, 38, 91, 0.28);
+        font-family: "Caveat", cursive;
+        font-size: clamp(2.2rem, 9vw, 3.5rem);
+        font-weight: 700;
+        cursor: pointer;
+      }
+
       @keyframes loader-progress {
         to { width: 88%; }
       }
@@ -94,6 +127,9 @@
         <span></span>
       </div>
     </div>
+    <div id="yearGreeting" aria-hidden="true">
+      <button type="button" aria-label="2027, para ti, bonita">2027, para ti, bonita</button>
+    </div>
     <script>
       (() => {
         const loadingScreen = document.getElementById("loadingScreen");
@@ -108,6 +144,16 @@
         Promise.all([Promise.race([pageLoaded, loadingFallback]), minimumDisplayTime]).then(() => {
           loadingScreen.classList.add("is-ready");
           loadingScreen.setAttribute("aria-hidden", "true");
+          window.setTimeout(() => {
+            const yearGreeting = document.getElementById("yearGreeting");
+            if (!yearGreeting) return;
+            yearGreeting.classList.add("is-visible");
+            yearGreeting.setAttribute("aria-hidden", "false");
+            yearGreeting.querySelector("button").addEventListener("click", () => {
+              yearGreeting.classList.remove("is-visible");
+              yearGreeting.setAttribute("aria-hidden", "true");
+            }, { once: true });
+          }, 1500);
         });
       })();
     </script>

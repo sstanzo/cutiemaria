@@ -199,17 +199,18 @@
         height: 4px;
         background: #fff;
         box-shadow: 0 0 3px 1px #fff, 0 0 11px 3px rgba(219, 224, 255, 0.62);
-        animation: star-pixel-twinkle 3.2s steps(2, end) infinite alternate;
+        animation: star-pixel-twinkle 4.6s ease-in-out infinite alternate,
+          star-pixel-drift 10s ease-in-out infinite alternate;
       }
 
-      #fireworkScene .firework-stars i:nth-child(1) { left: 12%; top: 18%; width: 3px; height: 3px; }
-      #fireworkScene .firework-stars i:nth-child(2) { left: 24%; top: 42%; width: 2px; height: 2px; animation-delay: -1.2s; }
-      #fireworkScene .firework-stars i:nth-child(3) { left: 81%; top: 17%; width: 3px; height: 3px; animation-delay: -2.1s; }
-      #fireworkScene .firework-stars i:nth-child(4) { left: 72%; top: 32%; width: 2px; height: 2px; animation-delay: -0.7s; }
-      #fireworkScene .firework-stars i:nth-child(5) { left: 18%; top: 76%; width: 2px; height: 2px; animation-delay: -1.8s; }
-      #fireworkScene .firework-stars i:nth-child(6) { left: 89%; top: 68%; width: 3px; height: 3px; animation-delay: -2.6s; }
-      #fireworkScene .firework-stars i:nth-child(7) { left: 64%; top: 82%; width: 2px; height: 2px; animation-delay: -0.4s; }
-      #fireworkScene .firework-stars i:nth-child(8) { left: 43%; top: 12%; width: 2px; height: 2px; animation-delay: -2.8s; }
+      #fireworkScene .firework-stars i:nth-child(1) { left: 12%; top: 18%; width: 3px; height: 3px; --star-x: 8px; --star-y: -6px; animation-delay: -1.2s, -4s; }
+      #fireworkScene .firework-stars i:nth-child(2) { left: 24%; top: 42%; width: 2px; height: 2px; --star-x: -6px; --star-y: 9px; animation-delay: -2.4s, -2s; }
+      #fireworkScene .firework-stars i:nth-child(3) { left: 81%; top: 17%; width: 3px; height: 3px; --star-x: 7px; --star-y: 8px; animation-delay: -0.8s, -6s; }
+      #fireworkScene .firework-stars i:nth-child(4) { left: 72%; top: 32%; width: 2px; height: 2px; --star-x: -9px; --star-y: -5px; animation-delay: -3s, -3s; }
+      #fireworkScene .firework-stars i:nth-child(5) { left: 18%; top: 76%; width: 2px; height: 2px; --star-x: 6px; --star-y: 7px; animation-delay: -1.8s, -5s; }
+      #fireworkScene .firework-stars i:nth-child(6) { left: 89%; top: 68%; width: 3px; height: 3px; --star-x: -7px; --star-y: 6px; animation-delay: -2.6s, -1s; }
+      #fireworkScene .firework-stars i:nth-child(7) { left: 64%; top: 82%; width: 2px; height: 2px; --star-x: 8px; --star-y: -8px; animation-delay: -0.4s, -7s; }
+      #fireworkScene .firework-stars i:nth-child(8) { left: 43%; top: 12%; width: 2px; height: 2px; --star-x: -5px; --star-y: 7px; animation-delay: -2.8s, -2.5s; }
 
       @keyframes rocket-rise {
         0% { opacity: 0; transform: translate(-50%, 0); }
@@ -243,7 +244,8 @@
       }
 
       #fireworkScene.is-running .burst-pixels {
-        animation: pixel-burst 1.05s steps(5, end) 3.92s forwards;
+        animation: pixel-burst 1.05s ease-out 3.92s forwards,
+          pixel-drift 8s ease-in-out 5s infinite alternate;
       }
 
       #fireworkScene .burst-pixels:nth-child(3) { --dx: -112px; --dy: -92px; --pixel-color: #e5ceff; }
@@ -264,12 +266,22 @@
       @keyframes pixel-burst {
         0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
         18% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-        100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.45); }
+        100% { opacity: 0.34; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.45); }
       }
 
       @keyframes star-pixel-twinkle {
         from { opacity: 0.48; }
-        to { opacity: 1; }
+        to { opacity: 0.95; }
+      }
+
+      @keyframes star-pixel-drift {
+        from { translate: 0 0; }
+        to { translate: var(--star-x) var(--star-y); }
+      }
+
+      @keyframes pixel-drift {
+        from { translate: 0 0; }
+        to { translate: 7px -9px; }
       }
 
       @media (max-width: 420px) {

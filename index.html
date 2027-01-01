@@ -764,7 +764,7 @@
             yearGreeting.classList.add("is-visible");
             yearGreeting.setAttribute("aria-hidden", "false");
             launchYearGreeting.addEventListener("click", () => {
-              if (Date.now() < costaRicaNewYear) return;
+              if (!previewMode && Date.now() < costaRicaNewYear) return;
               yearGreeting.classList.remove("is-visible");
               yearGreeting.setAttribute("aria-hidden", "true");
               fireworkScene.setAttribute("aria-hidden", "false");

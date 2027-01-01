@@ -730,7 +730,7 @@
           launchYearGreeting.disabled = !canLaunch;
           mainReplay.disabled = !canLaunch;
           if (canLaunch) {
-            yearCountdown.textContent = "¡Ya llegó el 1 de enero en Costa Rica!";
+            yearCountdown.textContent = "¡Ya llegó el 1 de enero de 2027!";
             window.clearInterval(countdownInterval);
             return;
           }
@@ -739,7 +739,7 @@
           const hours = Math.floor((totalSeconds % 86400) / 3600);
           const minutes = Math.floor((totalSeconds % 3600) / 60);
           const seconds = totalSeconds % 60;
-          yearCountdown.textContent = `Faltan ${days} días, ${String(hours).padStart(2, "0")} h ${String(minutes).padStart(2, "0")} min ${String(seconds).padStart(2, "0")} s para el 1 de enero de 2027 en Costa Rica.`;
+          yearCountdown.textContent = `Faltan ${days} días, ${String(hours).padStart(2, "0")} h ${String(minutes).padStart(2, "0")} min ${String(seconds).padStart(2, "0")} s para el 1 de enero de 2027.`;
         };
         const countdownInterval = window.setInterval(updateNewYearCountdown, 1000);
         updateNewYearCountdown();
